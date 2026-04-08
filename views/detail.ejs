@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+        <%= anime.title %> - AnimeExplorer
+    </title>
+    <link rel="stylesheet" href="/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <nav>
+        <div class="nav-logo">
+            <a href="/">Anime<span>Explorer</span></a>
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/top">Top Anime</a>
+            <a href="/random">Random</a>
+        </div>
+    </nav>
+
+    <div class="detail-container">
+
+        <div class="detail-top">
+
+            <div class="detail-image">
+                <img src="<%= anime.images.jpg.large_image_url %>" alt="<%= anime.title %>">
+            </div>
+
+            <div class="detail-info">
+                <h1>
+                    <%= anime.title %>
+                </h1>
+                <p class="japanese-title">
+                    <%= anime.title_japanese %>
+                </p>
+
+                <div class="detail-stats">
+                    <div class="stat-box">
+                        <span class="stat-label">Score</span>
+                        <span class="stat-value score">⭐ <%= anime.score || 'N/A' %></span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Episodes</span>
+                        <span class="stat-value">📺 <%= anime.episodes || '?' %></span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Type</span>
+                        <span class="stat-value">🎬 <%= anime.type %></span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Status</span>
+                        <span class="stat-value">
+                            <%= anime.status %>
+                        </span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Duration</span>
+                        <span class="stat-value">⏱️ <%= anime.duration %></span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">Aired</span>
+                        <span class="stat-value">📆 <%= anime.aired.string %></span>
+                    </div>
+                </div>
+
+                <div class="genres">
+                    <% anime.genres.forEach(genre=> { %>
+                        <span class="genre-tag">
+                            <%= genre.name %>
+                        </span>
+                        <% }) %>
+                </div>
+
+                <a href="javascript:history.back()" class="back-btn">← Go Back</a>
+            </div>
+        </div>
+
+        <div class="detail-synopsis">
+            <h2>Synopsis</h2>
+            <p>
+                <%= anime.synopsis %>
+            </p>
+        </div>
+
+        <% if(anime.trailer.embed_url) { %>
+            <div class="detail-trailer">
+                <h2>Trailer</h2>
+                <iframe src="<%= anime.trailer.embed_url %>" allowfullscreen></iframe>
+            </div>
+            <% } %>
+
+    </div>
+
+</body>
+
+</html>

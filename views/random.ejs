@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Random Anime - AnimeExplorer</title>
+    <link rel="stylesheet" href="/main.css" />
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-logo">
+            <a href="/">Anime<span>Explorer</span></a>
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/top">Top Anime</a>
+            <a href="/random">Random</a>
+        </div>
+    </nav>
+
+    <div class="random-container">
+        <h1>🎲 Random Anime</h1>
+
+        <div class="random-card">
+            <img src="<%= anime.images.jpg.large_image_url %>" alt="<%= anime.title %>">
+            <div class="random-info">
+                <h2>
+                    <%= anime.title %>
+                </h2>
+                <p>⭐ Score: <%= anime.score %>
+                </p>
+                <p>📺 Episodes: <%= anime.episodes %>
+                </p>
+                <p>📅 Status: <%= anime.status %>
+                </p>
+                <p>🎬 Type: <%= anime.type %>
+                </p>
+
+                <div class="genre">
+                    <% anime.genres.forEach(genre=> { %>
+                        <span class="genre-tag">
+                            <%= genre.name %>
+                        </span>
+                        <% }) %>
+                </div>
+
+                <p class="synopsis">
+                    <%= anime.synopsis %>
+                </p>
+
+                <!-- Get another random anime -->
+                <a href="/random" class="random-btn">🎲 Get Another Random Anime</a>
+                <a href="/" class="back-btn">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

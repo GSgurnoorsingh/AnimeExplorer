@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Top Anime - AnimeExplorer</title>
+    <link rel="stylesheet" href="/main.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <nav>
+        <div class="nav-logo">
+            <a href="/">Anime<span>Explorer</span></a>
+        </div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/top">Top Anime</a>
+            <a href="/random">Random</a>
+        </div>
+    </nav>
+    <div class="top-container">
+        <h1>🏆 Top Anime</h1>
+
+        <div class="top-grid">
+            <% topAnime.forEach(anime=> { %>
+
+                <a href="/anime/<%= anime.mal_id %>" class="card">
+
+                    <span class="rank">#<%= anime.rank %></span>
+                    <img src="<%= anime.images.jpg.image_url %>" alt="<%= anime.title %>">
+                    <div class="card-info">
+                        <h3>
+                            <%= anime.title %>
+                        </h3>
+                        <p class="score">⭐ <%= anime.score %>
+                        </p>
+                        <p class="episodes">📺 <%= anime.episodes %> Episodes</p>
+                        <p class="status">
+                            <%= anime.status %>
+                        </p>
+                    </div>
+                </a>
+
+                <% }) %>
+        </div>
+    </div>
+
+    <a href="/">← Back to Home</a>
+
+</body>
+
+</html>
